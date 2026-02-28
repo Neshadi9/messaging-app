@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket Test</title>
+</head>
+<body>
+    <button id="connectBtn">Connect to Server</button>
+    <script type="module">
+        import { io } from "https://cdn.socket.io/4.7.2/socket.io.esm.min.js";
+
+        const button = document.getElementById('connectBtn');
+
+        button.onclick = () => {
+            const socket = io("http://localhost:5000");
+            
+            socket.on("connect", () => {
+                console.log("Connected with ID:", socket.id);
+                socket.emit("send_message", { text: "Hello from the browser!" });
+            });
+        };
+    </script>
+</body>
+</html>
