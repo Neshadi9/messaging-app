@@ -8,13 +8,17 @@ export const AuthProvider = ({ children }) => {
 
     useEffect(()=>{
         const storedUser = localStorage.getItem('user')
-        if(storedUser){
+        const storedToken = localStorage.getItem('token')
+        if(storedUser && storedToken){
             setUser(JSON.parse(storedUser))
+        } else{
+            localStorage.removeItem('user')
+            localStorage.removeItem('token')
         }
         setLoading(false)
     }, [])
 
-    const login = () => {
+    const login = (token, userData) => {
         localStorage.setItem('token', token)
         localStorage.setItem('user', JSON.stringify(userData))
         setUser(userData)

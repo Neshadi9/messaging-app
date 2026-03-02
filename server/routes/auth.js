@@ -1,5 +1,5 @@
 import express from 'express'
-import { login, register } from '../controllers/authController.js'
+import { getAllUsers, login, register } from '../controllers/authController.js'
 import { protect } from '../middleware/authMiddleware.js'
 
 const router = express.Router()
@@ -13,5 +13,7 @@ router.get('/profile', protect, (req, res) =>{
         user: req.user
     })
 })
+
+router.get('/users', protect, getAllUsers)
 
 export default router

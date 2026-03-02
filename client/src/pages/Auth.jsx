@@ -19,7 +19,7 @@ const Auth = () => {
 
         try{
             const { data } = await API.post(endpoint, formData)
-            login(data.user, data.token)
+            login(data.token, data.user)
             navigate('/chat')
         } catch(err){
             setError(err.response?.data?.message || 'Something went wrong')
